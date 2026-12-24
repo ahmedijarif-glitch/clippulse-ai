@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClipPulse AI — Shorts & YouTube SEO Studio</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --panel: #131a2b;
+      --panel-2: #1a2338;
+      --text: #eef2ff;
+      --muted: #9aa7c7;
+      --accent: #6366f1;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(19, 26, 43, 0.9);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .brand { font-weight: 700; font-size: 1.1rem; }
+    .nav { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    button, .btn {
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+    button.primary { background: var(--accent); border-color: transparent; font-weight: 600; }
+    button.success { background: var(--accent-2); color: #06210f; border-color: transparent; font-weight: 700; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    main { max-width: 980px; margin: 28px auto; padding: 0 20px 60px; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      background: rgba(99, 102, 241, 0.2);
+      color: #c7d2fe;
+    }
+    .badge.pro { background: rgba(34, 197, 94, 0.2); color: #86efac; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      margin-top: 6px;
+      margin-bottom: 12px;
+    }
+    pre {
+      white-space: pre-wrap;
+      background: var(--bg);
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 460px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .muted { color: var(--muted); font-size: 0.9rem; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="row">
+      <span class="brand">ClipPulse AI</span>
+      <span id="planBadge" class="badge">Free Plan</span>
+      <span id="quotaBadge" class="badge">ফ্রি ভিডিও বাকি: 2/2</span>
+    </div>
+    <nav class="nav">
+      <button id="tabUpload" class="primary">Video SEO</button>
+      <button id="tabYtClips">Find Viral Video Clips in YouTube 🔒</button>
+      <button id="upgradeBtn" class="success">Premium ৳300 / 1 yr</button>
+      <button id="authBtn">Sign In</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="uploadSection" class="card">
+      <h2>ভিডিও আপলোড ও Viral SEO</h2>
+      <p class="muted">
+        শুরুতে সাইন ইন (Google, Facebook বা X) করে প্রথম ২টি ভিডিওর জন্য ফ্রি Title, Description ও Tags পাবেন।
+      </p>
+
+      <label>ভিডিও ফাইল নির্বাচন করুন</label>
+      <input id="videoFile" type="file" accept="video/*" />
+
+      <label>নিশ / ক্যাটাগরি</label>
+      <select id="niche">
+        <option value="Gaming / Roblox / Minecraft">Gaming / Roblox / Minecraft</option>
+        <option value="YouTube Shorts">YouTube Shorts</option>
+        <option value="Tech & AI">Tech & AI</option>
+      </select>
+
+      <div class="row">
+        <button id="generateBtn" class="primary">Generate Title, Description & Tags</button>
+        <button id="thumbBtn" class="hidden">Generate Thumbnail (Pro)</button>
+        <button id="clipBtn" class="hidden">Find Viral Clip for This Video (Pro)</button>
+      </div>
+
+      <div id="outputBox" class="hidden" style="margin-top:16px;">
+        <h3>ফলাফল</h3>
+        <pre id="resultText"></pre>
+      </div>
+    </section>
+
+    <section id="ytSection" class="card hidden">
+      <h2>Find Viral Video Clips in YouTube</h2>
+      <p class="muted">এই ফিচারটি শুধুমাত্র ১ বছরের প্রিমিয়াম সদস্যদের জন্য।</p>
+      <label>YouTube ভিডিও URL</label>
+      <input id="ytUrl" type="url" placeholder="https://www.youtube.com/watch?v=..." />
+      <button id="findYtClipsBtn" class="primary">Extract Viral Clips</button>
+      <pre id="ytResult" class="hidden" style="margin-top:14px;"></pre>
+    </section>
+  </main>
+
+  <!-- Sign In Modal -->
+  <div id="authModal" class="modal-backdrop">
+    <div class="modal">
+      <h3>ফ্রি সাইন ইন</h3>
+      <p class="muted">যেকোনো একটি মাধ্যম বেছে নাও (ডেমো সেশন লোকাল স্টোরেজে সেভ হবে):</p>
+      <div class="row" style="margin-bottom:12px;">
+        <button class="provider-btn" data-provider="Google">Google</button>
+        <button class="provider-btn" data-provider="Facebook">Facebook</button>
+        <button class="provider-btn" data-provider="X">X</button>
+      </div>
+      <button id="closeAuth">বন্ধ করো</button>
+    </div>
+  </div>
+
+  <!-- Payment Modal -->
+  <div id="payModal" class="modal-backdrop">
+    <div class="modal">
+      <h3>Premium — ৳300 / ১ বছর</h3>
+      <p class="muted">
+        <strong>bKash</strong> বা <strong>Nagad</strong> (Send Money)-এ <strong>01718095802</strong> নম্বরে ৳৩০০ পাঠাও।
+      </p>
+      <label>পেমেন্ট মাধ্যম</label>
+      <select id="payMethod">
+        <option value="bKash">bKash</option>
+        <option value="Nagad">Nagad</option>
+      </select>
+      <label>Transaction ID (TrxID)</label>
+      <input id="trxId" type="text" placeholder="যেমন: 9A7B6C5D" />
+      <div class="row">
+        <button id="confirmPay" class="success">ভেরিফাই ও আনলক করো</button>
+        <button id="closePay">বাতিল</button>
+      </div>
+      <p class="muted" style="margin-top:10px;">
+        নোট: প্রোডাকশনে সার্ভার-সাইড webhook ছাড়া ক্লায়েন্টে অটো-আনলক বাইপাস করা সম্ভব।
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "clippulse_state_v1";
+    const FREE_LIMIT = 2;
+    const ONE_YEAR_MS = 365 * 24 * 60 * 60 * 1000;
+
+    const defaultState = {
+      user: null,
+      freeUsed: 0,
+      premiumUntil: 0
+    };
+
+    function loadState() {
+      try {
+        return { ...defaultState, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") };
+      } catch {
+        return { ...defaultState };
+      }
+    }
+
+    let state = loadState();
+    const saveState = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    const isPremium = () => Date.now() < state.premiumUntil;
+
+    function renderUI() {
+      const pro = isPremium();
+      const remaining = Math.max(0, FREE_LIMIT - state.freeUsed);
+
+      document.getElementById("authBtn").textContent = state.user ? `${state.user.provider} User` : "Sign In";
+      document.getElementById("planBadge").textContent = pro ? "Premium (1 Yr)" : "Free Plan";
+      document.getElementById("planBadge").className = pro ? "badge pro" : "badge";
+      document.getElementById("quotaBadge").textContent = pro ? "Unlimited SEO" : `ফ্রি ভিডিও বাকি: ${remaining}/${FREE_LIMIT}`;
+
+      const ytTab = document.getElementById("tabYtClips");
+      ytTab.textContent = pro ? "Find Viral Video Clips in YouTube" : "Find Viral Video Clips in YouTube 🔒";
+
+      document.getElementById("thumbBtn").classList.toggle("hidden", !pro);
+      document.getElementById("clipBtn").classList.toggle("hidden", !pro);
+    }
+
+    function requireAuth() {
+      if (!state.user) {
+        document.getElementById("authModal").classList.add("open");
+        return false;
+      }
+      return true;
+    }
+
+    document.getElementById("authBtn").onclick = () => document.getElementById("authModal").classList.add("open");
+    document.getElementById("closeAuth").onclick = () => document.getElementById("authModal").classList.remove("open");
+    document.querySelectorAll(".provider-btn").forEach((btn) => {
+      btn.onclick = () => {
+        state.user = { provider: btn.dataset.provider };
+        saveState();
+        document.getElementById("authModal").classList.remove("open");
+        renderUI();
+      };
+    });
+
+    document.getElementById("upgradeBtn").onclick = () => {
+      if (!requireAuth()) return;
+      document.getElementById("payModal").classList.add("open");
+    };
+    document.getElementById("closePay").onclick = () => document.getElementById("payModal").classList.remove("open");
+
+    document.getElementById("confirmPay").onclick = () => {
+      const trx = document.getElementById("trxId").value.trim();
+      if (trx.length < 4) {
+        alert("সঠিক Transaction ID দাও।");
+        return;
+      }
+      // প্রোডাকশনে এখানে নিজের ব্যাকএন্ড API কল করে TrxID যাচাই করতে হবে।
+      state.premiumUntil = Date.now() + ONE_YEAR_MS;
+      saveState();
+      document.getElementById("payModal").classList.remove("open");
+      renderUI();
+      alert("১ বছরের প্রিমিয়াম আনলক হয়েছে (ডেমো মোড)।");
+    };
+
+    document.getElementById("tabUpload").onclick = () => {
+      document.getElementById("uploadSection").classList.remove("hidden");
+      document.getElementById("ytSection").classList.add("hidden");
+    };
+
+    document.getElementById("tabYtClips").onclick = () => {
+      if (!requireAuth()) return;
+      if (!isPremium()) {
+        document.getElementById("payModal").classList.add("open");
+        return;
+      }
+      document.getElementById("uploadSection").classList.add("hidden");
+      document.getElementById("ytSection").classList.remove("hidden");
+    };
+
+    document.getElementById("generateBtn").onclick = () => {
+      if (!requireAuth()) return;
+      const pro = isPremium();
+      if (!pro && state.freeUsed >= FREE_LIMIT) {
+        document.getElementById("payModal").classList.add("open");
+        return;
+      }
+      const file = document.getElementById("videoFile").files[0];
+      const baseName = file ? file.name.replace(/\.[^/.]+$/, "") : "Gameplay Clip";
+      const niche = document.getElementById("niche").value;
+
+      if (!pro) {
+        state.freeUsed += 1;
+        saveState();
+      }
+
+      const modeLabel = pro ? "PRO Boosted SEO" : "Free Tier SEO";
+      const text = [
+        `Mode: ${modeLabel} (${niche})`,
+        `Title: ${baseName} — কেউ এটা বিশ্বাস করবে না!`,
+        `Description: এই ভিডিওতে আছে সেরা মোমেন্ট, দ্রুত কাট এবং ${niche} হাইলাইট।`,
+        `Tags: ${niche.toLowerCase()}, bangla shorts, viral clip, gaming bd`
+      ].join("\n");
+
+      document.getElementById("outputBox").classList.remove("hidden");
+      document.getElementById("resultText").textContent = text;
+      renderUI();
+    };
+
+    document.getElementById("thumbBtn").onclick = () => {
+      alert("Pro Thumbnail Generator: এখানে ব্যাকএন্ড/Image API যুক্ত করে থাম্বনেইল তৈরি করতে হবে।");
+    };
+    document.getElementById("clipBtn").onclick = () => {
+      alert("Pro Clip Finder: এখানে ভিডিও প্রসেসিং ওয়ার্কার যুক্ত করে ক্লিপ বের করতে হবে।");
+    };
+    document.getElementById("findYtClipsBtn").onclick = () => {
+      const url = document.getElementById("ytUrl").value.trim();
+      if (!url) return alert("YouTube লিংক দাও।");
+      const box = document.getElementById("ytResult");
+      box.classList.remove("hidden");
+      box.textContent = `লিংক: ${url}\nপ্রস্তাবিত ক্লিপ: 00:12-00:42 (Hook), 01:18-01:55 (Climax)`;
+    };
+
+    renderUI();
+  </script>
+</body>
+</html>
